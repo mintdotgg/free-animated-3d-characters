@@ -77,6 +77,10 @@ The robot has its hips at 1.09 m. Its `jog` at normal speed therefore covers 5.4
 
 The files pass the [Khronos glTF validator](https://github.khronos.org/glTF-Validator/) without errors. We tried this demo with three.js r180.
 
+## Mixamo motions
+
+Mixamo names its bones differently (`mixamorigHips`, `mixamorigLeftArm`), so its motions do not play on these files as they are. In three.js, `retargetClip` from `three/addons/utils/SkeletonUtils.js` carries a clip over from one skeleton to another; in Blender, retargeting add-ons do the same.
+
 ## What they do not do
 
 Hands move as one piece, because fingers and faces have no bones. Hair and clothes follow the body and do not swing.
