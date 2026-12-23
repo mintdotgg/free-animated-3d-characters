@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Third-person character for three.js, with five free CC0 characters</title>
+<meta name="description" content="Walk, run, jump and dance with five CC0 characters in three.js. One small controller file, no build step. Keyboard, gamepad and touch.">
+<link rel="canonical" href="https://mintdotgg.github.io/free-animated-3d-characters/">
+<meta property="og:title" content="Third-person character for three.js, with five free CC0 characters">
+<meta property="og:image" content="https://mintdotgg.github.io/free-animated-3d-characters/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light; font: 15px/1.45 system-ui, sans-serif; color: #17181a; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; background: #cfdce8; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .panel { position: fixed; background: #fffffff0; border-radius: 12px; padding: 12px 14px; }
+  header.panel { top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); max-width: min(340px, calc(100vw - 24px)); }
+  h1 { font-size: 17px; line-height: 1.25; margin: 0 0 6px; }
+  p { margin: 0; }
+  a { color: #0b57d0; }
+  kbd { font: 600 12px/1 ui-monospace, monospace; background: #eceff2; border-radius: 5px; padding: 3px 6px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 10px; margin: 10px 0 0; }
+  dd { margin: 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; }
+  nav.panel { left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px); justify-content: center; }
+  button { font: inherit; color: inherit; background: #eceff2; border: 0; border-radius: 8px; padding: 9px 13px; min-height: 40px; cursor: pointer; }
+  button:hover { background: #dde2e7; }
+  button[aria-pressed="true"] { background: #17181a; color: #fff; }
+  :focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+  #said { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #17181a; color: #fff; border-radius: 10px; padding: 10px 16px; max-width: calc(100vw - 32px); }
+  #said:empty { display: none; }
+  #stick, #touch { display: none; }
+  @media (pointer: coarse) {
+    dl { display: none; }
+    #stick { display: block; position: fixed; left: 24px; bottom: 130px; width: 116px; height: 116px; border-radius: 50%; background: #ffffff99; touch-action: none; }
+    #stick i { position: absolute; left: 33px; top: 33px; width: 50px; height: 50px; border-radius: 50%; background: #17181a; }
+    #touch { display: grid; gap: 10px; position: fixed; right: 20px; bottom: 130px; }
+    #touch button { min-width: 76px; min-height: 52px; background: #ffffffd9; }
+  }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" role="img" aria-label="A character on a square, seen from behind. The keys are listed beside it."></canvas>
+<header class="panel">
+  <h1>Third-person character for three.js</h1>
+  <p>Five CC0 characters, 20 motions each. <a href="https://github.com/mintdotgg/free-animated-3d-characters">Code and files</a></p>
+  <dl>
+    <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>walk, with <kbd>Shift</kbd> run</dd>
+    <dt><kbd>Space</kbd></dt><dd>jump</dd>
+    <dt><kbd>F</kbd> <kbd>G</kbd></dt><dd>punch, kick</dd>
+    <dt><kbd>E</kbd> <kbd>B</kbd> <kbd>C</kbd></dt><dd>wave, backflip, dance</dd>
+    <dt>Mouse</dt><dd>drag to look around, scroll to zoom</dd>
+  </dl>
+</header>
+<div id="stick" aria-hidden="true"><i></i></div>
+<div id="touch"><button data-do="jump">Jump</button><button data-do="punch">Punch</button><button data-do="dance">Dance</button></div>
+<nav class="panel" id="cast" aria-label="Character"></nav>
+<div id="said" role="status">Loading</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
