@@ -16,6 +16,7 @@
   html, body { height: 100%; margin: 0; overflow: hidden; background: #cfdce8; }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
   canvas:active { cursor: grabbing; }
+  canvas:focus-visible { outline-offset: -3px; }
   .panel { position: fixed; background: #fffffff0; border-radius: 12px; padding: 12px 14px; }
   header.panel { top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); max-width: min(340px, calc(100vw - 24px)); }
   h1 { font-size: 17px; line-height: 1.25; margin: 0 0 6px; }
@@ -32,6 +33,8 @@
   :focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
   #said { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #17181a; color: #fff; border-radius: 10px; padding: 10px 16px; max-width: calc(100vw - 32px); }
   #said:empty { display: none; }
+  /* Read out, not shown: the button already looks pressed. */
+  #who { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #stick, #touch { display: none; }
   @media (pointer: coarse) {
     dl { display: none; }
@@ -44,7 +47,7 @@
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }</script>
 </head>
 <body>
-<canvas id="view" role="img" aria-label="A character on a square, seen from behind. The keys are listed beside it."></canvas>
+<canvas id="view" tabindex="0" role="img" aria-label="A 3D character on a tiled field with ten columns. The keys that move it are listed beside it."></canvas>
 <header class="panel">
   <h1>Third-person character for three.js</h1>
   <p>Five CC0 characters, 20 motions each. <a href="https://github.com/mintdotgg/free-animated-3d-characters">Code and files</a> · <a href="https://mint.gg/free-3d-models/category/characters?ref=github-animated-characters">More characters</a></p>
@@ -60,6 +63,7 @@
 <div id="touch"><button data-do="jump">Jump</button><button data-do="punch">Punch</button><button data-do="dance">Dance</button></div>
 <nav class="panel" id="cast" aria-label="Character"></nav>
 <div id="said" role="status">Loading</div>
+<p id="who" role="status"></p>
 <script type="module" src="main.js"></script>
 </body>
 </html>

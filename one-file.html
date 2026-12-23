@@ -1,0 +1,57 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Third-person character</title>
+<style>body { margin: 0 } canvas { display: block }</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { Character } from "https://mintdotgg.github.io/free-animated-3d-characters/controller.js";
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+document.body.append(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#cfdce8");
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.add(new THREE.GridHelper(60, 60));
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+const fit = () => {
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+};
+addEventListener("resize", fit);
+fit();
+
+const gltf = await new GLTFLoader().loadAsync("https://mintdotgg.github.io/free-animated-3d-characters/characters/humanoid-robot.glb");
+const hero = new Character(gltf);
+scene.add(hero.object);
+
+const keys = new Set();
+addEventListener("keydown", event => { keys.add(event.code); if (event.code === "Space") hero.jump(); });
+addEventListener("keyup", event => keys.delete(event.code));
+// A key let go of in another window would stay down.
+addEventListener("blur", () => keys.clear());
+
+const timer = new THREE.Timer();
+timer.connect(document);
+renderer.setAnimationLoop(now => {
+  timer.update(now);
+  hero.update(Math.min(timer.getDelta(), 0.1), {
+    x: keys.has("KeyA") - keys.has("KeyD"),
+    z: keys.has("KeyW") - keys.has("KeyS"),
+    run: keys.has("ShiftLeft"),
+  });
+  // The camera follows without turning, so W walks away from it.
+  const { x, z } = hero.object.position;
+  camera.position.set(x, 2.2, z - 4.5);
+  camera.lookAt(x, 1.1, z);
+  renderer.render(scene, camera);
+});
+</script>

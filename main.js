@@ -80,7 +80,8 @@ const camera = new PerspectiveCamera(42, 1, 0.1, 120), look = new Vector3(0, 1.1
 let yaw = 0.45, pitch = 0.16, away = 4.4, hero, dance = 0;
 
 const loader = new GLTFLoader(), buttons = CAST.map((entry, i) => {
-  const button = Object.assign(document.createElement("button"), { textContent: entry.name, onclick: () => { button.blur(); void show(i); } });
+  // The keys belong to the character again after a press, and the keyboard's place is not lost.
+  const button = Object.assign(document.createElement("button"), { textContent: entry.name, onclick: () => { canvas.focus(); void show(i); } });
   $("cast").append(button);
   return button;
 });
@@ -98,9 +99,10 @@ async function show(i, source = `characters/${CAST[i]?.file}.glb`) {
     scene.add(hero.object);
     buttons.forEach((button, at) => button.setAttribute("aria-pressed", String(at === i)));
     said.textContent = "";
+    $("who").textContent = `${CAST[i]?.name ?? "Your character"} is ready`;
   } catch (error) {
     console.error(error);
-    if (mine === asked) said.textContent = "This file did not load. It has to be a GLB with the same motion names.";
+    if (mine === asked) said.textContent = `This file did not load. ${error.message}`;
   }
 }
 
@@ -121,16 +123,18 @@ addEventListener("keydown", event => {
 addEventListener("keyup", event => down.delete(event.code));
 // A key let go of in another window would otherwise stay down.
 addEventListener("blur", () => down.clear());
-document.querySelectorAll("[data-do]").forEach(button => button.addEventListener("click", () => { doing[button.dataset.do](); button.blur(); }));
+document.querySelectorAll("[data-do]").forEach(button => button.addEventListener("click", () => { doing[button.dataset.do](); canvas.focus(); }));
 
-const last = { x: 0, y: 0 };
-canvas.addEventListener("pointerdown", event => { canvas.setPointerCapture(event.pointerId); Object.assign(last, { x: event.clientX, y: event.clientY }); });
+// One finger or the mouse turns the camera. A second finger is left alone, or the view would jump between the two.
+let drag = null;
+canvas.addEventListener("pointerdown", event => { if (!drag) { canvas.setPointerCapture(event.pointerId); drag = { id: event.pointerId, x: event.clientX, y: event.clientY }; } });
 canvas.addEventListener("pointermove", event => {
-  if (!canvas.hasPointerCapture(event.pointerId)) return;
-  yaw -= (event.clientX - last.x) * 0.006;
-  pitch = MathUtils.clamp(pitch + (event.clientY - last.y) * 0.005, -0.05, 1.3);
-  Object.assign(last, { x: event.clientX, y: event.clientY });
+  if (event.pointerId !== drag?.id) return;
+  yaw -= (event.clientX - drag.x) * 0.006;
+  pitch = MathUtils.clamp(pitch + (event.clientY - drag.y) * 0.005, -0.05, 1.3);
+  Object.assign(drag, { x: event.clientX, y: event.clientY });
 });
+for (const end of ["pointerup", "pointercancel"]) canvas.addEventListener(end, event => { if (event.pointerId === drag?.id) drag = null; });
 canvas.addEventListener("wheel", event => { event.preventDefault(); away = MathUtils.clamp(away * Math.exp(event.deltaY * 0.001), 2, 12); }, { passive: false });
 
 const stick = $("stick"), knob = stick.firstElementChild, push = { x: 0, y: 0 };
@@ -144,8 +148,8 @@ stick.addEventListener("pointermove", event => { if (stick.hasPointerCapture(eve
 for (const end of ["pointerup", "pointercancel"]) stick.addEventListener(end, () => { Object.assign(push, { x: 0, y: 0 }); knob.style.transform = ""; });
 
 const PAD = ["jump", "backflip", "punch", "kick"], held = [];
-/** Where the player wants to go, seen from the camera: x to the right, y towards the viewer. */
-function wish() {
+/** Where the player wants to go, seen from the camera: x to the right, y towards the viewer. `seconds` since the last frame. */
+function wish(seconds) {
   const on = (...codes) => codes.some(code => down.has(code)) ? 1 : 0;
   let x = on("KeyD", "ArrowRight") - on("KeyA", "ArrowLeft") + push.x, y = on("KeyS", "ArrowDown") - on("KeyW", "ArrowUp") + push.y;
   // The stick pushed all the way runs, like Shift.
@@ -154,8 +158,8 @@ function wish() {
   if (pad) {
     const [px, py, cx, cy] = pad.axes, live = value => Math.abs(value) > 0.15 ? value : 0;
     x += live(px); y += live(py);
-    yaw -= live(cx) * 0.04;
-    pitch = MathUtils.clamp(pitch + live(cy) * 0.03, -0.05, 1.3);
+    yaw -= live(cx) * 2.4 * seconds;
+    pitch = MathUtils.clamp(pitch + live(cy) * 1.8 * seconds, -0.05, 1.3);
     run ||= pad.buttons[7]?.pressed || pad.buttons[10]?.pressed || Math.hypot(live(px), live(py)) > 0.95;
     PAD.forEach((name, i) => { if (pad.buttons[i]?.pressed && !held[i]) doing[name](); held[i] = pad.buttons[i]?.pressed; });
   }
@@ -176,10 +180,11 @@ renderer.setAnimationLoop(now => {
     camera.updateProjectionMatrix();
   }
   if (hero) {
-    const { x, y, run } = wish(), sin = Math.sin(yaw), cos = Math.cos(yaw);
+    const { x, y, run } = wish(seconds), sin = Math.sin(yaw), cos = Math.cos(yaw);
     hero.update(seconds, { x: x * cos + y * sin, z: y * cos - x * sin, run });
     keepOut(hero.object.position);
-    aim.copy(hero.object.position).y += 1.1;
+    // The camera looks at the chest, and goes up with the hips in a backflip.
+    aim.copy(hero.object.position).setY(Math.max(1.1, hero.hips.getWorldPosition(new Vector3()).y));
     look.lerp(aim, 1 - Math.exp(-10 * seconds));
     sun.position.copy(hero.object.position).add(SUN);
     sun.target.position.copy(hero.object.position);
