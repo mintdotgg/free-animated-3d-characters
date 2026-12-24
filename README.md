@@ -93,6 +93,7 @@ Hands move as one piece, because fingers and faces have no bones. So do feet: th
 
 ## More characters
 
+- [317 people, robots and creatures with a skeleton and 171 motions each](https://mint.gg/animated-3d-characters?ref=github-animated-characters), as GLB and FBX, also CC0. You can watch every one move on the page. These are paid: $5 for one, $19 for all.
 - [About 1,600 people, robots and creatures](https://mint.gg/free-3d-models/category/characters?ref=github-animated-characters) in Mint's free CC0 library, without a skeleton, as GLB and most of them also as FBX, OBJ, STL and USDZ. A catalog of all models is in [mintdotgg/free-3d-models](https://github.com/mintdotgg/free-3d-models).
 - Need one that does not exist yet? [Mint's 3D modeler](https://mint.gg/online-3d-modeler?ref=github-animated-characters) builds it from a sentence or a picture, in the browser or [from your coding agent](https://mint.gg/3d-mcp-server?ref=github-animated-characters). That is paid.
 
