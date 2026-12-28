@@ -97,6 +97,14 @@ Hands move as one piece, because fingers and faces have no bones. So do feet: th
 - [About 1,600 people, robots and creatures](https://mint.gg/free-3d-models/category/characters?ref=github-animated-characters) in Mint's free CC0 library, without a skeleton, as GLB and most of them also as FBX, OBJ, STL and USDZ. A catalog of all models is in [mintdotgg/free-3d-models](https://github.com/mintdotgg/free-3d-models).
 - Need one that does not exist yet? [Mint's 3D modeler](https://mint.gg/online-3d-modeler?ref=github-animated-characters) builds it from a sentence or a picture, in the browser or [from your coding agent](https://mint.gg/3d-mcp-server?ref=github-animated-characters). That is paid.
 
+## Find free CC0 props and environments from your assistant
+
+These five files give you animated characters; to populate a Three.js scene with static CC0 props and scenery (trees, barrels, furniture, street props — static meshes, no skeleton), [connect Mint’s free library](https://mcp.mint.gg/?utm_source=github.com&utm_medium=readme&utm_campaign=animated_characters#free-library) with no Mint account or Credits.
+
+> Find three free CC0 barrels in Mint's free library. Show a preview and the GLB link for the one with the fewest triangles. Use existing models only.
+
+For direct MCP setup, use Streamable HTTP (`POST`) at `https://mcp.mint.gg/mcp/library` (covers a subset of the web catalog). Call `search_free_3d_models` with `{"query":"barrel","limit":3}` and pass a returned `slug` to `show_free_3d_model` (`related` results are alternatives). Custom AI generation through `https://mcp.mint.gg/mcp` requires a Mint account and paid Credits.
+
 ## Where it comes from
 
 The characters are from [Mint's library](https://mint.gg/free-3d-models?ref=github-animated-characters) and were made with AI. The motions are from [Mesh2Motion](https://mesh2motion.org/), an open collection of CC0 motions. We fitted the skeleton to each body and transferred the motions to it.
