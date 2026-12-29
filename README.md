@@ -103,7 +103,7 @@ These five files give you animated characters; to populate a Three.js scene with
 
 > Find three free CC0 barrels in Mint's free library. Show a preview and the GLB link for the one with the fewest triangles. Use existing models only.
 
-For direct MCP setup, use Streamable HTTP (`POST`) at `https://mcp.mint.gg/mcp/library` (covers a subset of the web catalog). Call `search_free_3d_models` with `{"query":"barrel","limit":3}` and pass a returned `slug` to `show_free_3d_model` (`related` results are alternatives). Custom AI generation through `https://mcp.mint.gg/mcp` requires a Mint account and paid Credits.
+For direct MCP setup, use Streamable HTTP (`POST`) at `https://mcp.mint.gg/mcp/library` (covers a subset of the web catalog). Call `search_free_3d_models` with `{"query":"barrel","limit":3}` and pass a returned `slug` to `show_free_3d_model` (`related` results are alternatives). You can also [add Mint Free 3D Models to Claude in 1 click](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Mint+Free+3D+Models&connectorUrl=https%3A%2F%2Fmcp.mint.gg%2Fmcp%2Flibrary) (no account). On `https://mcp.mint.gg/mcp`, `search_free_3d_models`, `show_free_3d_model`, and `make_simple_3d_model` (parametric GLB/STL parts) cost 0 Credits; custom AI generation requires a Mint account and paid Credits.
 
 ## Where it comes from
 
